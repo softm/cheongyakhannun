@@ -20,7 +20,9 @@ test("첫 문서에 시작 화면과 설치 진입점이 있다", () => {
 
 test("매니페스트는 설치·maskable·바로가기를 제공한다", () => {
   assert.equal(manifest.display, "standalone");
-  assert.ok(manifest.id);
+  assert.equal(manifest.id, "/cheongyakhannun/");
+  assert.equal(manifest.start_url, "/cheongyakhannun/?source=pwa");
+  assert.equal(manifest.scope, "/cheongyakhannun/");
   assert.ok(manifest.icons.some((icon) => icon.sizes === "192x192"));
   assert.ok(manifest.icons.some((icon) => icon.sizes === "512x512"));
   assert.ok(manifest.icons.some((icon) => String(icon.purpose).includes("maskable")));
