@@ -16,6 +16,8 @@ test("공고 원문과 일정 변경 유의사항을 사용자에게 반복 안�
 test("회원가입 없는 로컬 보관 정책과 실제 삭제 동작을 제공한다", () => {
   assert.match(privacy, /회원가입을 제공하지 않으며/);
   assert.match(deletion, /localStorage\.removeItem/);
+  assert.match(deletion, /cheongyakhannun:watch:v1/);
+  assert.doesNotMatch(deletion, /['"]cheongyak:watch:v1/);
   assert.match(deletion, /관심조건/);
 });
 
