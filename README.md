@@ -33,5 +33,5 @@ DATA_GO_KR_SERVICE_KEY='발급받은 키' npm run collect
 
 GitHub Actions가 테스트·정적 빌드·공식 데이터 수집 후 GitHub Pages 산출물을 배포하도록 구성되어 있습니다. 저장소 Secret `DATA_GO_KR_SERVICE_KEY`가 필요합니다.
 
-운영 URL: `https://softm.github.io/bunyanghannun/`
+운영 URL: `https://softm.github.io/cheongyakhannun/`
 
