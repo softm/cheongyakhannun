@@ -234,7 +234,7 @@ export function parseShBoard(html, board) {
 async function fetchJson(url, options = {}) {
   const response = await fetch(url, {
     ...options,
-    headers: { Accept: "application/json", "User-Agent": "CheongyakHannun/0.1 (+https://softm.github.io/bunyanghannun/)", ...(options.headers || {}) }
+    headers: { Accept: "application/json", "User-Agent": "CheongyakHannun/0.1 (+https://softm.github.io/cheongyakhannun/)", ...(options.headers || {}) }
   });
   if (!response.ok) throw new Error(`HTTP ${response.status} ${url.origin}${url.pathname}`);
   return response.json();
@@ -309,7 +309,7 @@ export async function fetchSh(options = {}) {
         body,
         headers: {
           "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-          "User-Agent": "CheongyakHannun/0.1 (+https://softm.github.io/bunyanghannun/)"
+          "User-Agent": "CheongyakHannun/0.1 (+https://softm.github.io/cheongyakhannun/)"
         }
       });
       if (!response.ok) throw new Error(`HTTP ${response.status} SH ${board.category}`);

@@ -13,7 +13,7 @@ await cp(publicRoot, distRoot, { recursive: true });
 
 const hash = createHash("sha256");
 const immutablePaths = ["js", "adfit-config.js", "styles.css", "assets/fonts/SUIT-Variable.woff2"];
-hash.update("bunyanghannun-v1\0");
+hash.update("cheongyakhannun-v1\0");
 for (const path of immutablePaths) await hashPath(resolve(distRoot, path), path);
 const revision = hash.digest("hex").slice(0, 12);
 const versionRoot = resolve(distRoot, "_app", revision);
@@ -37,7 +37,7 @@ const buildAssets = (await listFiles(versionRoot)).map((path) => `./_app/${revis
 const workerPath = resolve(distRoot, "sw.js");
 let worker = await readFile(workerPath, "utf8");
 worker = worker
-  .replace("const CACHE_NAME='bunyanghannun-shell-source';", `const CACHE_NAME='bunyanghannun-shell-${revision}';`)
+  .replace("const CACHE_NAME='cheongyakhannun-shell-source';", `const CACHE_NAME='cheongyakhannun-shell-${revision}';`)
   .replace("const BUILD_ASSETS=[];", `const BUILD_ASSETS=${JSON.stringify(buildAssets)};`);
 await writeFile(workerPath, worker);
 await writeFile(resolve(distRoot, ".nojekyll"), "");
