@@ -3,11 +3,13 @@
 - AdFit 계정: 승인된 운영 계정
 - 웹 매체: `청약한눈`
 - 매체 ID: `NKm`
-- 운영 URL: `https://softm.github.io/bunyanghannun/`
-- PC 하단 728×90: `DAN-iRADVNYvQvGxjcdU`
-- 모바일 하단 320×100: `DAN-jT5C5ojnNK2xQIkp`
+- 운영 URL: `https://softm.github.io/cheongyakhannun/`
+- PC 하단 728×90: 청약한눈 전용 단위 신규 발급 필요
+- 모바일 하단 320×100: 청약한눈 전용 단위 신규 발급 필요
 
-광고는 운영 호스트와 `/bunyanghannun/` 경로에서만 요청한다. 화면에 보일 때 SDK를 한 번만 로드하며 `NOAD`, SDK 오류, 10초 무응답, 광고 규격보다 좁은 화면에서는 광고와 빈 공간을 제거한다. WebView User-Agent에 `AdMobNative/1`이 있으면 네이티브 AdMob과 중복되지 않도록 AdFit 네트워크 요청을 만들지 않는다.
+기존 `NKm` 매체와 `DAN-iRADVNYvQvGxjcdU`, `DAN-jT5C5ojnNK2xQIkp`는 AdFit 콘솔에서 **분양한눈** 및 `softm.github.io/bunyanghannun` 소유로 확인되어 재사용하지 않는다. 전용 매체와 두 단위가 발급되기 전에는 `public/adfit-config.js`의 광고 요청을 비활성화한다.
+
+광고는 운영 호스트와 `/cheongyakhannun/` 경로에서만 요청한다. 화면에 보일 때 SDK를 한 번만 로드하며 `NOAD`, SDK 오류, 10초 무응답, 광고 규격보다 좁은 화면에서는 광고와 빈 공간을 제거한다. WebView User-Agent에 `AdMobNative/1`이 있으면 네이티브 AdMob과 중복되지 않도록 AdFit 네트워크 요청을 만들지 않는다.
 
 웹 코드는 광고 DOM이나 SDK를 반복 생성하지 않는다. 광고 단위 자체의 소재 갱신은 AdFit 콘솔 설정을 따르며, 하단 광고는 한 지면만 만들고 사용자가 48px 이상의 버튼으로 접고 펼칠 수 있다.
 
