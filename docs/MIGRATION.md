@@ -11,4 +11,4 @@
 - 기존 Actions Secret 이름: `DATA_GO_KR_SERVICE_KEY`
 - GitHub는 Secret 값을 다시 읽을 수 없으므로 신규 저장소에 사용자가 별도로 등록해야 한다.
 - 기존 Kakao AdFit 매체 `NKm`과 광고 단위 `DAN-iRADVNYvQvGxjcdU`, `DAN-jT5C5ojnNK2xQIkp`는 콘솔에서 **분양한눈** 및 `softm.github.io/bunyanghannun` 소유로 확인했다.
-- 청약한눈 전용 AdFit 매체와 광고 단위를 신규 발급하기 전까지 웹 광고 요청은 비활성화한다.
+- 청약한눈 전용 AdFit 매체 `NKw`와 PC `DAN-obc38Zd2XD9940os`, 모바일 `DAN-c5FSnJxYcJGNguZZ`를 2026-11-27 신규 발급해 분리했다.
