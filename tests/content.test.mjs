@@ -45,3 +45,10 @@ test("웹 관심조건과 Android 알림 약속을 구분한다", () => {
   assert.doesNotMatch(app, /Notification\.requestPermission/);
 });
 
+test("분양한눈과 역할을 구분하고 신규 단지 비교로 연결한다", () => {
+  assert.match(index, /https:\/\/softm\.github\.io\/bunyanghannun\//);
+  assert.match(index, /분양 단지/);
+  assert.match(app, /cheongyakhannun:watch:v1/);
+  assert.doesNotMatch(app, /bunyanghannun:watch:v1|window\.BunyangNative|BunyangHannunAndroid/);
+});
+
