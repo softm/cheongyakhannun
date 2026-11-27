@@ -4,6 +4,7 @@
 
 - `cheongyakhannun`: 청약한눈 공식 데이터 수집기, 정적 PWA, 테스트, Pages 배포
 - `cheongyakhannun.android`: 운영 PWA를 표시하는 Android 셸, 공통 광고·인앱 업데이트, 네이티브 조건 알림
+- `bunyanghannun`·`bunyanghannun.android`: 신규 분양 단지 탐색·비교 서비스이며 별도 PWA ID, 저장 키, 캐시, 광고와 Android 패키지를 사용
 
 웹과 Android 앱은 `public/data/notices.json` 계약만 공유합니다. API 인증키는 CI 수집 단계에서만 사용하고 브라우저나 APK에 포함하지 않습니다.
 
