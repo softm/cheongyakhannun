@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { dedupeNotices, fetchApplyhome, fetchLh, fetchSh } from "./sources.mjs";
+import { dedupeNotices, fetchApplyhome, fetchLh, fetchLhSupplyPlans, fetchSh } from "./sources.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = resolve(root, "public/data/notices.json");
@@ -28,6 +28,13 @@ const sourceJobs = [
     requiresKey: true,
     officialUrl: "https://www.data.go.kr/data/15058530/openapi.do",
     run: () => fetchLh(key)
+  },
+  {
+    id: "lh_plan",
+    name: "LH 분양주택 공급계획",
+    requiresKey: false,
+    officialUrl: "https://apply.lh.or.kr/lhapply/apply/noti/sp/list.do?listCo=100&mi=201523&sUppAisTpCd=05&srchY=Y",
+    run: () => fetchLhSupplyPlans()
   },
   {
     id: "sh",

@@ -1,6 +1,9 @@
+import { classifyThirdNewTown, THIRD_NEW_TOWN_PROGRAM_ID } from "../public/js/domain.js";
+
 const APPLYHOME_BASE = "https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1";
 const LH_URL = "https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1";
 const SH_ORIGIN = "https://www.i-sh.co.kr";
+export const LH_SUPPLY_PLAN_URL = "https://apply.lh.or.kr/lhapply/apply/noti/sp/list.do?listCo=100&mi=201523&sUppAisTpCd=05&srchY=Y";
 
 export const APPLYHOME_ENDPOINTS = [
   ["getAPTLttotPblancDetail", "민간분양"],
@@ -190,6 +193,83 @@ function decodeHtml(value) {
     .trim();
 }
 
+function normaliseSupplyMonth(value) {
+  const match = text(value).match(/(\d{4})\s*년\s*(\d{1,2})\s*월/);
+  if (!match) return "";
+  const month = Number(match[2]);
+  if (month < 1 || month > 12) return "";
+  return `${match[1]}-${String(month).padStart(2, "0")}`;
+}
+
+function positiveNumber(value) {
+  const number = Number(String(value || "").replace(/[^\d.]/g, ""));
+  return Number.isFinite(number) && number > 0 ? number : null;
+}
+
+export function parseLhSupplyPlan(html) {
+  const rows = String(html || "").match(/<tr\b[\s\S]*?<\/tr>/gi) || [];
+  const grouped = new Map();
+  rows.forEach((row) => {
+    const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map((match) => decodeHtml(match[1]));
+    if (cells.length !== 9) return;
+    const [rawType, rawRegion, district, totalUnits, area, supplyUnits, rawMonth, office, note] = cells;
+    const supplyPlanMonth = normaliseSupplyMonth(rawMonth);
+    if (!rawType || !rawRegion || !district || !supplyPlanMonth) return;
+    const region = regionFrom("", rawRegion);
+    const key = [rawType, region, district, supplyPlanMonth, office, note].join("|");
+    const current = grouped.get(key) || {
+      rawType,
+      region,
+      rawRegion,
+      district,
+      supplyPlanMonth,
+      office,
+      note,
+      totalUnits: null,
+      supplyUnits: 0,
+      supplyAreas: []
+    };
+    current.totalUnits = Math.max(current.totalUnits || 0, positiveNumber(totalUnits) || 0) || null;
+    current.supplyUnits += positiveNumber(supplyUnits) || 0;
+    const areaNumber = positiveNumber(area);
+    if (areaNumber && !current.supplyAreas.includes(areaNumber)) current.supplyAreas.push(areaNumber);
+    grouped.set(key, current);
+  });
+
+  return [...grouped.values()].map((plan) => ({
+    id: `lh-plan:${plan.supplyPlanMonth}:${plan.district.replace(/\s+/g, "-")}:${plan.rawType.replace(/\s+/g, "-")}`,
+    source: "lh_plan",
+    sourceName: "LH 공급계획",
+    dataKind: "supply_plan",
+    title: `${plan.district} ${plan.rawType} 공급계획`,
+    region: plan.region,
+    district: plan.district,
+    address: `${plan.rawRegion} ${plan.district}`,
+    type: /임대/.test(plan.rawType) ? "공공임대" : "공공분양",
+    subtype: plan.rawType,
+    totalUnits: plan.totalUnits,
+    supplyUnits: plan.supplyUnits || null,
+    supplyAreas: plan.supplyAreas.sort((a, b) => a - b),
+    supplyPlanMonth: plan.supplyPlanMonth,
+    publishedAt: "",
+    specialStart: "",
+    specialEnd: "",
+    applyStart: "",
+    applyEnd: "",
+    winnerDate: "",
+    contractStart: "",
+    contractEnd: "",
+    moveIn: "",
+    officialUrl: LH_SUPPLY_PLAN_URL,
+    homepageUrl: LH_SUPPLY_PLAN_URL,
+    contact: "1600-1004",
+    provider: plan.office || "한국토지주택공사",
+    planNote: plan.note,
+    tags: unique(["공급계획", "모집공고 전", plan.rawType, plan.note]),
+    stale: false
+  }));
+}
+
 export function parseShBoard(html, board) {
   const rows = String(html || "").match(/<tr\b[\s\S]*?<\/tr>/gi) || [];
   return rows.flatMap((row) => {
@@ -290,6 +370,19 @@ export async function fetchLh(serviceKey, options = {}) {
   return all;
 }
 
+export async function fetchLhSupplyPlans(options = {}) {
+  const response = await fetch(options.url || LH_SUPPLY_PLAN_URL, {
+    headers: {
+      Accept: "text/html,application/xhtml+xml",
+      "User-Agent": "CheongyakHannun/0.1 (+https://softm.github.io/cheongyakhannun/)"
+    }
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status} LH 공급계획`);
+  const plans = parseLhSupplyPlan(await response.text());
+  if (!plans.length) throw new Error("LH 공급계획 표를 해석하지 못했습니다");
+  return plans;
+}
+
 export async function fetchSh(options = {}) {
   const pages = Math.max(1, Math.min(5, Number(options.pages || 3)));
   const lookbackDays = Math.max(30, Math.min(730, Number(options.lookbackDays || 180)));
@@ -325,7 +418,17 @@ export function dedupeNotices(notices) {
   const byId = new Map();
   notices.forEach((notice) => {
     if (!notice?.id || !notice?.title) return;
-    byId.set(notice.id, { ...notice, tags: unique(notice.tags || []) });
+    const thirdNewTown = classifyThirdNewTown(notice);
+    byId.set(notice.id, {
+      ...notice,
+      ...(thirdNewTown ? {
+        program: THIRD_NEW_TOWN_PROGRAM_ID,
+        programName: "3기 신도시",
+        programDistrictId: thirdNewTown.id,
+        programDistrict: thirdNewTown.label
+      } : {}),
+      tags: unique([...(thirdNewTown ? ["3기 신도시", thirdNewTown.label] : []), ...(notice.tags || [])])
+    });
   });
   return [...byId.values()].sort((a, b) =>
     String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")) || String(a.title).localeCompare(String(b.title), "ko-KR")
