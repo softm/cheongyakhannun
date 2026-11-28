@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  THIRD_NEW_TOWN_PROGRAM_ID,
+  classifyThirdNewTown,
   createNoticeIcs,
   filterNotices,
+  formatKoreanMonth,
   getDday,
   getNoticePhase,
   matchesWatchProfile,
@@ -38,6 +41,30 @@ test("검색·필터·마감 임박 정렬을 결합한다", () => {
   assert.deepEqual(filterNotices(notices, { region: "서울", query: "오늘" }, now).map((item) => item.id), ["1"]);
   assert.deepEqual(filterNotices(notices, { phase: "active" }, now).map((item) => item.id), ["1", "2"]);
   assert.deepEqual(sortNotices(notices, "deadline", now).map((item) => item.id), ["1", "2", "3"]);
+});
+
+test("3기 신도시 별칭을 묶어 검색하고 판교대장 오탐을 제외한다", () => {
+  const projects = [
+    { id: "wangsuk", title: "남양주 왕숙 A-17BL 공공분양", region: "경기", district: "남양주시", type: "공공분양", publishedAt: "2026-11-20" },
+    { id: "changneung", title: "고양창릉 S-01 공공분양", region: "경기", district: "고양시", type: "공공분양", publishedAt: "2026-11-20" },
+    { id: "pangyo", title: "판교대장지구 민간분양", region: "경기", district: "성남시", type: "민간분양", publishedAt: "2026-11-20" },
+    { id: "gyeyang-gu", title: "계양구 일반 아파트", region: "인천", district: "계양구", type: "민간분양", publishedAt: "2026-11-20" }
+  ];
+  assert.equal(classifyThirdNewTown(projects[0])?.id, "namyangju-wangsuk");
+  assert.equal(classifyThirdNewTown(projects[2]), null);
+  assert.equal(classifyThirdNewTown(projects[3]), null);
+  assert.deepEqual(filterNotices(projects, { query: "3기 신도시", phase: "all" }, now).map((item) => item.id), ["wangsuk", "changneung"]);
+  assert.deepEqual(filterNotices(projects, { query: "3기신도시 왕숙", phase: "all" }, now).map((item) => item.id), ["wangsuk"]);
+  assert.deepEqual(filterNotices(projects, { program: THIRD_NEW_TOWN_PROGRAM_ID, phase: "all" }, now).map((item) => item.id), ["wangsuk", "changneung"]);
+});
+
+test("공급계획은 모집공고와 다른 상태와 월 단위 일정을 사용한다", () => {
+  const futurePlan = { id: "plan", title: "남양주왕숙 공급계획", dataKind: "supply_plan", supplyPlanMonth: "2026-12" };
+  const pastPlan = { ...futurePlan, id: "past", supplyPlanMonth: "2026-10" };
+  assert.equal(getNoticePhase(futurePlan, now).id, "planned");
+  assert.equal(getNoticePhase(pastPlan, now).id, "closed");
+  assert.equal(formatKoreanMonth("2026-12"), "2026년 12월");
+  assert.equal(createNoticeIcs(futurePlan), "");
 });
 
 test("존재하지 않는 날짜를 일정으로 허용하지 않는다", () => {
