@@ -38,7 +38,7 @@ jobs:
           path: public/data/notices.json
           key: cheongyak-notices-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: cheongyak-notices-v1-
-      - name: Collect official ApplyHome, LH and SH notices
+      - name: Collect official notices and LH supply plans
         if: github.event_name != 'pull_request'
         env:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
