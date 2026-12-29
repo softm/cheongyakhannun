@@ -277,9 +277,21 @@
     <article class="dialog-shell">
       <div class="dialog-handle" aria-hidden="true"></div>
       <header class="dialog-header"><div><p class="eyebrow">투명하게 보여드려요</p><h2 id="sourceDialogTitle">데이터 출처와 상태</h2></div><button class="icon-button" id="closeSourceButton" aria-label="닫기" type="button">×</button></header>
-      <p class="dialog-lead">청약한눈은 아래 공식 기관 정보를 정규화합니다. 갱신 실패나 인증키 미연결은 숨기지 않습니다.</p>
+      <p class="dialog-lead">청약한눈은 정부기관·공공기관을 대표하거나 이들과 제휴한 공식 앱이 아닌 독립 민간 서비스입니다. 청약 신청, 자격 확인, 당첨 확인은 해당 기관의 공식 서비스에서 직접 진행해 주세요.</p>
+      <section aria-labelledby="officialSourcesTitle">
+        <h3 id="officialSourcesTitle">공식 정보 출처</h3>
+        <ul class="official-source-links">
+        <li><a href="https://www.data.go.kr/data/15098547/openapi.do" target="_blank" rel="noopener">한국부동산원 청약홈 분양정보</a></li>
+        <li><a href="https://www.data.go.kr/data/15058530/openapi.do" target="_blank" rel="noopener">한국토지주택공사(LH) 분양·임대 공고</a></li>
+        <li><a href="https://housing.seoul.go.kr/site/main/sh/publicSale/list" target="_blank" rel="noopener">SH 분양 공고 확인(서울특별시 서울주거포털)</a></li>
+        <li><a href="https://housing.seoul.go.kr/site/main/sh/publicLease/list" target="_blank" rel="noopener">SH 임대 공고 확인(서울특별시 서울주거포털)</a></li>
+        <li><a href="https://apply.lh.or.kr/lhapply/apply/noti/sp/list.do?listCo=100&amp;mi=201523&amp;sUppAisTpCd=05&amp;srchY=Y" target="_blank" rel="noopener">LH 분양주택 공급계획</a></li>
+        </ul>
+        <p class="source-caution">SH 원문 공고는 서울특별시 서울주거포털에서도 확인할 수 있습니다.</p>
+      </section>
+      <h3>공고 수집 상태</h3>
       <div class="source-status-list" id="sourceStatusList"></div>
-      <p class="source-caution">접수 시간·자격·공고 정정은 기관 원문이 최종 기준입니다.</p>
+      <p class="source-caution">LH 공급계획은 예정 정보이며 입주자 모집공고나 현재 신청 가능한 공고와 다릅니다. 체크리스트는 공식 자격 판정이 아닙니다. 모든 공고의 수록이나 실시간 반영, 청약 자격·당첨·계약 가능 여부를 보장하지 않습니다. 신청·계약 전 최신 기관 공고와 정정 내용을 확인하세요.</p>
       <a class="primary-link" href="./data-status.html">전체 데이터 수집 현황 보기</a>
     </article>
   </dialog>

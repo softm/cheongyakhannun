@@ -378,3 +378,7 @@ fieldset legend { padding:0 0 10px; color:var(--navy); font-size:14px; font-weig
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; animation-iteration-count:1!important; }
 }
+
+/* Source disclosure is readable inside the existing small-screen sheet. */
+.official-source-links { padding-left:20px; margin:12px 0; }
+.official-source-links a { display:inline-flex; align-items:center; min-height:44px; padding:6px 0; overflow-wrap:anywhere; line-height:1.5; }
